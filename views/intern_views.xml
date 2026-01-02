@@ -1,0 +1,166 @@
+<odoo>
+  <data>
+    <record id="view_intern_tree" model="ir.ui.view">
+      <field name="name">intern.demo.tree</field>
+      <field name="model">intern.demo</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="code"/>
+          <field name="name"/>
+          <field name="department_id"/>
+          <field name="mentor_id"/>
+          <field name="start_date"/>
+          <field name="end_date"/>
+          <field name="state"/>
+        </list>
+      </field>
+    </record>
+
+    <record id="view_intern_form" model="ir.ui.view">
+      <field name="name">intern.demo.form</field>
+      <field name="model">intern.demo</field>
+      <field name="arch" type="xml">
+        <form string="Intern">
+          <header>
+            <field name="state" widget="statusbar" statusbar_visible="draft,active,done"/>
+          </header>
+          <sheet>
+            <group>
+              <group>
+                <field name="code" readonly="1"/>
+                <field name="name"/>
+                <field name="department_id"/>
+                <field name="mentor_id"/>
+              </group>
+              <group>
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <field name="duration_days" readonly="1"/>
+                <field name="email"/>
+                <field name="phone"/>
+              </group>
+            </group>
+            <notebook>
+              <page string="Skills">
+                <field name="skill_ids" widget="many2many_tags"/>
+              </page>
+              <page string="Notes">
+                <field name="note" placeholder="Notes about the intern"/>
+              </page>
+            </notebook>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record id="view_intern_search" model="ir.ui.view">
+      <field name="name">intern.demo.search</field>
+      <field name="model">intern.demo</field>
+      <field name="arch" type="xml">
+        <search>
+          <field name="name"/>
+          <field name="code"/>
+          <field name="department_id"/>
+          <field name="mentor_id"/>
+          <filter name="active" string="Active" domain="[('state', '=', 'active')]"/>
+          <filter name="done" string="Completed" domain="[('state', '=', 'done')]"/>
+          <group>
+            <filter name="group_department" string="Department" context="{'group_by': 'department_id'}"/>
+            <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+          </group>
+        </search>
+      </field>
+    </record>
+
+    <record id="action_intern" model="ir.actions.act_window">
+      <field name="name">Interns</field>
+      <field name="res_model">intern.demo</field>
+      <field name="view_mode">list,form</field>
+      <field name="search_view_id" ref="view_intern_search"/>
+      <field name="context">{"default_state": "draft"}</field>
+    </record>
+
+    <record id="view_department_tree" model="ir.ui.view">
+      <field name="name">intern.department.tree</field>
+      <field name="model">intern.department</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="name"/>
+          <field name="manager_id"/>
+          <field name="intern_count"/>
+        </list>
+      </field>
+    </record>
+
+    <record id="view_department_form" model="ir.ui.view">
+      <field name="name">intern.department.form</field>
+      <field name="model">intern.department</field>
+      <field name="arch" type="xml">
+        <form string="Department">
+          <sheet>
+            <group>
+              <field name="name"/>
+              <field name="manager_id"/>
+              <field name="intern_count" readonly="1"/>
+            </group>
+            <notebook>
+              <page string="Interns">
+                <field name="intern_ids">
+                  <list editable="bottom">
+                    <field name="code" readonly="1"/>
+                    <field name="name"/>
+                    <field name="start_date"/>
+                    <field name="end_date"/>
+                    <field name="state"/>
+                  </list>
+                </field>
+              </page>
+            </notebook>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record id="action_department" model="ir.actions.act_window">
+      <field name="name">Departments</field>
+      <field name="res_model">intern.department</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_skill_tree" model="ir.ui.view">
+      <field name="name">intern.skill.tree</field>
+      <field name="model">intern.skill</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="name"/>
+        </list>
+      </field>
+    </record>
+
+    <record id="view_skill_form" model="ir.ui.view">
+      <field name="name">intern.skill.form</field>
+      <field name="model">intern.skill</field>
+      <field name="arch" type="xml">
+        <form string="Skill">
+          <sheet>
+            <group>
+              <field name="name"/>
+              <field name="description"/>
+            </group>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record id="action_skill" model="ir.actions.act_window">
+      <field name="name">Skills</field>
+      <field name="res_model">intern.skill</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_intern_root" name="Intern Demo" sequence="10"/>
+    <menuitem id="menu_intern_interns" name="Interns" parent="menu_intern_root" action="action_intern" sequence="10"/>
+    <menuitem id="menu_intern_departments" name="Departments" parent="menu_intern_root" action="action_department" sequence="20"/>
+    <menuitem id="menu_intern_skills" name="Skills" parent="menu_intern_root" action="action_skill" sequence="30"/>
+  </data>
+</odoo>

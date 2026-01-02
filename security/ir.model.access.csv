@@ -1,2 +1,4 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_my_module_my_module,my_module.my_module,model_my_module_my_module,,1,0,0,0
+access_intern_demo,intern.demo,model_intern_demo,base.group_user,1,1,1,1
+access_intern_department,intern.department,model_intern_department,base.group_user,1,1,1,1
+access_intern_skill,intern.skill,model_intern_skill,base.group_user,1,1,1,1

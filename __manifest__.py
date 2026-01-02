@@ -1,35 +1,21 @@
 # -*- coding: utf-8 -*-
 {
-    'name': "my_module",
-
-    'summary': """
-        Short (1 phrase/line) summary of the module's purpose, used as
-        subtitle on modules listing or apps.openerp.com""",
-
-    'description': """
-        Long description of module's purpose
-    """,
-
-    'author': "My Company",
-    'website': "http://www.yourcompany.com",
-
-    # Categories can be used to filter modules in modules listing
-    # Check https://github.com/odoo/odoo/blob/master/odoo/addons/base/module/module_data.xml
-    # for the full list
-    'category': 'Uncategorized',
-    'version': '0.1',
-
-    # any module necessary for this one to work correctly
-    'depends': ['base'],
-
-    # always loaded
-    'data': [
-        # 'security/ir.model.access.csv',
-        'views/views.xml',
-        'views/templates.xml',
+    "name": "Intern Demo",
+    "summary": "Simple intern management for training/demo",
+    "description": "Manage interns, departments, and skills with a compact demo module.",
+    "author": "Demo",
+    "website": "https://www.odoo.com",
+    "category": "Human Resources",
+    "version": "19.0.1.0.0",
+    "depends": ["base"],
+    "data": [
+        "security/ir.model.access.csv",
+        "data/intern_demo_sequence.xml",
+        "views/intern_views.xml",
     ],
-    # only loaded in demonstration mode
-    'demo': [
-        'demo/demo.xml',
+    "demo": [
+        "demo/demo.xml",
     ],
+    "application": True,
+    "license": "LGPL-3",
 }
